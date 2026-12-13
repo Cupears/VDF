@@ -77,7 +77,8 @@
     protected override async Task OnAfterRenderAsync(bool firstRender) {
         if (!_visible || !_focusRequested) return;
         _focusRequested = false;
-        try { await _dialog.FocusAsync(); await JS.InvokeVoidAsync("vdf.initFolderPicker", _dialog); } catch { }
+        try { await _dialog.FocusAsync(); } catch (JSDisconnectedException) { }
+        await JS.TryInvokeVoidAsync("vdf.initFolderPicker", _dialog);
     }
     void Close() { _navigationVersion++; _navigation?.Cancel(); _visible = false; _loading = false; StateHasChanged(); }
     async Task Navigate(string? path, bool remember = true) {
