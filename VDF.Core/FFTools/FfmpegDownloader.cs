@@ -62,10 +62,9 @@ namespace VDF.Core.FFTools {
 		}
 
 		internal static string VersionTagForMajor(int ffMajor) => ffMajor switch {
-			// BtbN/yt-dlp builds publish only the latest minor per major; the n8.0 tag
-			// was retired when 8.1 landed, so a hardcoded "8.0" 404s on every fresh
-			// install. Keep this aligned with whatever minor BtbN currently ships.
-			9 => "9.0",
+			// BtbN builds publish only the latest minor per major; n9.0
+			// has been replaced by n9.1, so a hardcoded n9.0 archive returns 404.
+			9 => "9.1",
 			8 => "8.1",
 			7 => "7.1",
 			6 => "6.1",

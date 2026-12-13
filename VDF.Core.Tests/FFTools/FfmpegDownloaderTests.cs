@@ -40,11 +40,11 @@ public class FfmpegDownloaderTests {
 		int major = FfmpegDownloader.MapToFfmpegMajor(
 			FFmpeg.AutoGen.ffmpeg.LIBAVCODEC_VERSION_MAJOR, FFmpeg.AutoGen.ffmpeg.LIBAVFORMAT_VERSION_MAJOR, FFmpeg.AutoGen.ffmpeg.LIBAVUTIL_VERSION_MAJOR);
 		Assert.Equal(9, major);
-		Assert.Equal("9.0", FfmpegDownloader.VersionTagForMajor(major));
+		Assert.Equal("9.1", FfmpegDownloader.VersionTagForMajor(major));
 	}
 
 	[Theory]
-	[InlineData(9, "9.0")]
+	[InlineData(9, "9.1")]
 	[InlineData(8, "8.1")]
 	[InlineData(7, "7.1")]
 	[InlineData(6, "6.1")]
@@ -61,13 +61,13 @@ public class FfmpegDownloaderTests {
 	[InlineData("Linux", Architecture.X64, "linux64", "tar.xz")]
 	[InlineData("Linux", Architecture.Arm64, "linuxarm64", "tar.xz")]
 	public void GetDownloadPlans_BuildsTheExpectedReleaseUrl(string os, Architecture arch, string rid, string ext) {
-		var plans = FfmpegDownloader.GetDownloadPlans(ParseOs(os), arch, "9.0");
+		var plans = FfmpegDownloader.GetDownloadPlans(ParseOs(os), arch, "9.1");
 
 		var plan = Assert.Single(plans);
-		Assert.Equal($"ffmpeg-n9.0-latest-{rid}-gpl-shared-9.0.{ext}", plan.ArchiveFileName);
+		Assert.Equal($"ffmpeg-n9.1-latest-{rid}-gpl-shared-9.1.{ext}", plan.ArchiveFileName);
 		Assert.Equal(ext == "zip" ? ArchiveKind.Zip : ArchiveKind.TarXz, plan.ArchiveKind);
 		Assert.Contains($"github.com/BtbN/FFmpeg-Builds/releases/download/latest/{plan.ArchiveFileName}", plan.DownloadUrl.AbsoluteUri);
-		Assert.Contains("9.0", plan.DisplayName);
+		Assert.Contains("9.1", plan.DisplayName);
 	}
 
 	[Theory]
@@ -78,7 +78,7 @@ public class FfmpegDownloaderTests {
 	[InlineData("Linux", Architecture.Arm)] // and armhf
 	[InlineData("Windows", Architecture.Arm)]
 	public void GetDownloadPlans_ReturnsEmptyWhereNoBuildIsPublished(string os, Architecture arch) =>
-		Assert.Empty(FfmpegDownloader.GetDownloadPlans(ParseOs(os), arch, "9.0"));
+		Assert.Empty(FfmpegDownloader.GetDownloadPlans(ParseOs(os), arch, "9.1"));
 
 	[Fact]
 	public void GetDownloadPlans_ForCurrentPlatformMatchesWhatIsPublished() {
