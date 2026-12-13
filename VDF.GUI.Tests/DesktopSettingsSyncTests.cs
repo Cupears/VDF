@@ -46,6 +46,14 @@ public class DesktopSettingsSyncTests {
         Assert.Equal("desktop-db", gui.CustomDatabaseFolder); Assert.Equal(ThemeMode.Light, gui.ThemeMode);
     }
 
+    [Fact]
+    public void AdapterRoundsFloatNoiseInSampleRatioForDisplay() {
+        var gui = new SettingsFile();
+        var core = new VDF.Core.Settings { PHashRequiredMatchingSampleRatio = 0.6f };
+        DesktopSettingsSync.Apply(gui, core);
+        Assert.Equal(60f, gui.PHashSampleRatioPercent);
+    }
+
     [Theory]
     [InlineData(ScanProfile.ExactAndNear, "Exact & near copies")]
     [InlineData(ScanProfile.EditedAndAltered, "Edited & altered")]

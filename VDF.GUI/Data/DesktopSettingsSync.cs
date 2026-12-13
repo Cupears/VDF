@@ -118,7 +118,7 @@ internal sealed class DesktopSettingsSync {
         gui.SameFolderDepth = scan.SameFolderDepth;
         gui.UsePHash = scan.UsePHashing;
         gui.CombineGrayPHash = scan.CombineGrayscaleAndPHash;
-        gui.PHashSampleRatioPercent = scan.PHashRequiredMatchingSampleRatio * 100f;
+        gui.PHashSampleRatioPercent = (float)Math.Round(scan.PHashRequiredMatchingSampleRatio * 100d, 2);
         gui.UseAiMatching = scan.AiMatchingEnabled;
         gui.AiOnlyMatching = scan.AiOnlyMatching;
         gui.AiPercent = scan.AiPercent;

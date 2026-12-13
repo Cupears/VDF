@@ -7,7 +7,7 @@
     <span class="eyebrow">MATCHING AND PERFORMANCE</span><h2>More scan controls</h2>
     <p class="section-help">The same scan engine as the desktop app, with separate limits for disk reads and CPU matching.</p>
     <label>Sampled frames that must pass pHash (%)
-        <input aria-label="pHash sample agreement" type="number" min="1" max="100" value="@((Scan.Settings.PHashRequiredMatchingSampleRatio * 100).ToString(CultureInfo.InvariantCulture))"
+        <input aria-label="pHash sample agreement" type="number" min="1" max="100" step="0.01" value="@Math.Round(Scan.Settings.PHashRequiredMatchingSampleRatio * 100d, 2).ToString("0.##", CultureInfo.InvariantCulture)"
                @onchange="e => Scan.Settings.PHashRequiredMatchingSampleRatio = Math.Clamp(Number(e.Value) / 100f, 0.01f, 1f)" />
         <small>Default: 60%. Used by pHash and combined matching.</small>
     </label>
