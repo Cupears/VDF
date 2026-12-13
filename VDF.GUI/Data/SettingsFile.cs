@@ -346,7 +346,8 @@ namespace VDF.GUI.Data {
 		[JsonPropertyName("PHashSampleRatioPercent")]
 		public float PHashSampleRatioPercent {
 			get;
-			set => this.RaiseAndSetIfChanged(ref field, Math.Clamp(value, 1f, 100f));
+			set => this.RaiseAndSetIfChanged(ref field,
+				Math.Clamp((float)Math.Round(value, 2, MidpointRounding.AwayFromZero), 1f, 100f));
 		} = 60f;
 		[JsonPropertyName("UseAiMatching")]
 		public bool UseAiMatching {

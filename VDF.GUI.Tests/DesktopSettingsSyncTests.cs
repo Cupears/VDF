@@ -48,7 +48,8 @@ public class DesktopSettingsSyncTests {
 
     [Fact]
     public void AdapterRoundsFloatNoiseInSampleRatioForDisplay() {
-        var gui = new SettingsFile();
+        var gui = new SettingsFile { PHashSampleRatioPercent = 60.0000038f };
+        Assert.Equal(60f, gui.PHashSampleRatioPercent);
         var core = new VDF.Core.Settings { PHashRequiredMatchingSampleRatio = 0.6f };
         DesktopSettingsSync.Apply(gui, core);
         Assert.Equal(60f, gui.PHashSampleRatioPercent);
